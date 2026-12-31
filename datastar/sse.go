@@ -44,7 +44,7 @@ func WithContext(ctx context.Context) SSEOption {
 func NewSSE(w http.ResponseWriter, r *http.Request, opts ...SSEOption) *ServerSentEventGenerator {
 	rc := http.NewResponseController(w)
 
-	w.Header().Set("Cache-Control", "no-cache")
+	w.Header().Set("Cache-Control", "no-store")
 	w.Header().Set("Content-Type", "text/event-stream")
 	if r.ProtoMajor == 1 {
 		w.Header().Set("Connection", "keep-alive")
